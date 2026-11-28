@@ -1,0 +1,17 @@
+# Variáveis locais e arquivos de credenciais
+.env
+.env.*
+!.env.example
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Arquivos gerados e configurações locais
+.netlify/
+node_modules/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

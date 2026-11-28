@@ -533,9 +533,6 @@ p { margin: 0; }
 .login-card .brand { margin-bottom: 2rem; }
 .login-card h1 { margin-bottom: .7rem; font-size: 2rem; }
 .login-card > p { margin-bottom: 1.5rem; color: var(--muted); }
-.form-field { display: grid; gap: .4rem; margin-bottom: 1rem; }
-.form-field label { font-weight: 800; }
-.form-field input { min-height: 48px; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
 .login-card .button { width: 100%; cursor: pointer; }
 .login-back { display: inline-block; margin-top: 1rem; color: var(--accent-ink); font-weight: 700; }
 
@@ -547,7 +544,6 @@ p { margin: 0; }
 [data-theme="dark"] .team-tab,
 [data-theme="dark"] .login-card { box-shadow: 0 16px 40px rgba(0,0,0,.2); }
 [data-theme="dark"] .pillar { background: rgba(255,255,255,.035); }
-[data-theme="dark"] .form-field input { background: #0d1b17; }
 [data-theme="dark"] .login-page { background: radial-gradient(circle at top left, #173d31, var(--paper) 48%); }
 [data-theme="dark"] .theme-toggle { box-shadow: 0 8px 22px rgba(0,0,0,.24); }
 [data-theme="dark"] .site-header.is-scrolled { box-shadow: 0 14px 36px rgba(0,0,0,.32); }
