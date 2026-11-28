@@ -1,0 +1,7 @@
+/client/.next/
+/client/out/
+/client/node_modules/
+/client/playwright-report/
+/client/test-results/
+/client/tsconfig.tsbuildinfo
+/client/next-env.d.ts

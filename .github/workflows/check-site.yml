@@ -1,0 +1,45 @@
+name: Verificar o site
+
+on:
+  pull_request:
+    paths:
+      - "client/**"
+      - "netlify.toml"
+      - ".github/workflows/check-site.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: client
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: client/.nvmrc
+      - name: Instalar dependências
+        run: npm install --no-audit --no-fund
+      - name: Verificar TypeScript
+        run: npm run typecheck
+      - name: Gerar páginas estáticas
+        run: npm run build
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Testar desktop, tablet e celular
+        run: npm test
+      - name: Registrar arquivo de dependências e falhas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verificacao-movimente-se
+          path: |
+            client/package-lock.json
+            client/test-results/
+          retention-days: 3
