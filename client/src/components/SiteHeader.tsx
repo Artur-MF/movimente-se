@@ -86,7 +86,7 @@ export function SiteHeader({ currentPage }: { currentPage: PublicPage }) {
           <ul>
             {navigation.map(({ id, label, href }) => (
               <li key={id}>
-                <Link href={href} aria-current={currentPage === id ? "page" : undefined} prefetch={false}
+                <Link href={href} aria-current={currentPage === id ? "page" : undefined}
                   onClick={() => closeMenu(currentPage === id ? "menu" : null)}>
                   {label}
                 </Link>

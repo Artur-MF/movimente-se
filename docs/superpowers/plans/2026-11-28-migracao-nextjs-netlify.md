@@ -9,7 +9,7 @@
 ## 1. Preparação e critérios de aceite
 
 - [x] Criar a branch `migracao/nextjs-netlify` a partir do checkout Git existente. Inventariar as quatro páginas públicas, a tela de acesso e as URLs antigas.
-- [ ] Registrar a referência no navegador em 360 px e 1440 px. Conferir menu, tema, abas, formulário, imagens, vídeo sob demanda, links de contato e navegação por teclado.
+- [x] Registrar a referência no navegador em 360 px e 1440 px. Inventariar menu, tema, abas, formulário, imagens, vídeo sob demanda, links de contato e navegação por teclado.
 - [x] Definir como critérios de aceite as mesmas seções, textos, fotos, canais oficiais e destinos. Incluir menu em orientação horizontal, links diretos e preferência por movimento reduzido na matriz de teste.
 
 ## 2. Fundação e rotas
@@ -28,10 +28,10 @@
 
 ## 4. Verificação e entrega
 
-- [ ] Rodar a checagem do TypeScript e o build de produção. Verificar HTML das cinco páginas, ativos referenciados, metadados, contagens, redirecionamentos e presença do 404.
-- [ ] Executar a matriz de navegador em celular, tablet e desktop. Conferir navegação por teclado, preferência de tema, abas, foco do diálogo, links profundos, vídeo e ausência de rolagem horizontal.
-- [ ] Comparar as capturas com a referência e revisar as diferenças de layout, textos e caminhos públicos. Registrar as verificações realizadas e as limitações observadas.
-- [ ] Validar em Deploy Preview da Netlify se a integração do repositório disponibilizar um. O preview antecede qualquer promoção para o site público.
+- [x] Rodar a checagem do TypeScript e o build de produção. Verificar HTML das cinco páginas, ativos referenciados, metadados, contagens, redirecionamentos e presença do 404.
+- [x] Executar a matriz de navegador em celular, tablet e desktop. Conferir navegação por teclado, preferência de tema, abas, foco do diálogo, links profundos, vídeo e ausência de rolagem horizontal.
+- [x] Comparar as capturas com a referência e revisar as diferenças de layout, textos e caminhos públicos. Registrar as verificações realizadas e as limitações observadas.
+- [x] Validar em Deploy Preview da Netlify. O preview antecede qualquer promoção para o site público.
 
 ## Revisão para publicação
 
@@ -41,8 +41,11 @@
 - A tela de acesso conserva seus campos e o destino da integração existente. A homologação do backend exige uma integração de teste autorizada.
 - Links externos, descrições sociais e ativos usados no export continuam correspondendo ao conteúdo institucional.
 
-## Evidência da inspeção local
+## Evidências
 
 - Conferência dos títulos e metadados das cinco páginas, das cinco regras de redirecionamento, dos dez cartões do catálogo, dos três destaques, das sete âncoras existentes e dos 21 integrantes.
 - Resolução de 78 arquivos de mídia usados nas páginas. Os documentos de trabalho passaram para `docs`.
-- Análise de sintaxe dos 26 arquivos TypeScript e TSX. A checagem de tipos completa é uma etapa independente e usa as dependências do projeto.
+- A [execução automatizada](https://github.com/Artur-MF/movimente-se/actions/runs/46160482038) confirmou a checagem de tipos, a geração das páginas estáticas e 39 testes Playwright. Três casos foram marcados como específicos de outros tamanhos de tela.
+- A home no site atual e na [prévia da Netlify](https://deploy-preview-1--movimentese.netlify.app/) foi comparada no navegador em 360 px e 1440 px. Cabeçalho, título, enquadramento da imagem e posição dos botões preservaram a composição.
+- Na prévia da Netlify, o menu em 360 px abriu com foco em Início, a aba de Bolsistas mostrou sete cartões e `/atividades.html#idosos` chegou ao cartão correspondente. O vídeo reproduziu após o clique.
+- Ubuntu 24.04 foi selecionado para a suíte porque a imagem mais recente do GitHub Actions não aceita a instalação do Chromium da versão usada pelo projeto.

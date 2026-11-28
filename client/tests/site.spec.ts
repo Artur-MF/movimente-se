@@ -87,6 +87,8 @@ test("permite navegar no menu do celular com toque e teclado", async ({ page }, 
   await expect(page).toHaveURL(/\/equipe\/$/);
   await expect(open).toHaveAttribute("aria-expanded", "false");
   await expect(page.locator("main")).not.toHaveAttribute("inert", "");
+  await page.getByRole("tab", { name: "Bolsistas 7" }).click();
+  await expect(page.getByRole("tabpanel", { name: "Bolsistas 7" }).locator(".person-card")).toHaveCount(7);
 });
 
 test("mantém o menu navegável na horizontal e acessa o rodapé", async ({ page }, testInfo) => {
